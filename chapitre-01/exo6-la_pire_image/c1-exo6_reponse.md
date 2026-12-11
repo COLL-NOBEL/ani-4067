@@ -1,5 +1,7 @@
 # VR/AR Latency Experiment: Results and Analysis
 
+
+
 ## 1. Raw Data Summary
 
 The following data was collected across four separate trials of 1,000 frames each, tracking rendering latency and frame duration spikes.
@@ -34,15 +36,15 @@ To establish a baseline of performance, the metrics from all four trials have be
 
 ## 3. Implications for VR and AR
 
-Based on the calculated averages, this application's current performance profile is entirely unsuitable for Virtual Reality or Augmented Reality deployment. Here is a brief breakdown of the implications:
+Based on the calculated averages, this application's current performance profile is entirely unsuitable for Virtual Reality or Augmented Reality deployment.
 
 ### A. Severe Motion Sickness (Average 33.95 FPS)
 
-The industry standard for VR is a minimum of 90 FPS (or 72 FPS for some standalone headsets like the Meta Quest). Running at an average of \~34 FPS means the physical movement of the user's head will severely desynchronize with the virtual environment. This latency causes visual lag (the world "swims" or trails behind the user's movement), which rapidly induces nausea and disorientation.
+The industry standard for VR is a minimum of 90 FPS (or 72 FPS for some standalone headsets like the Meta Quest). Running at an average of \~34 FPS means the physical movement of the user's head will severely desynchronize with the virtual environment. This would cause terrible sickness
 
 ### B. Universal Target Failure (999 / 1000 frames failed)
 
-To maintain 90 FPS, a frame must render in under 11.11 milliseconds. Your data shows that out of 1,000 frames, an average of 999 frames took longer than 11ms. This indicates that the base rendering cost of your application is fundamentally too heavy for real-time VR/AR.
+To maintain 90 FPS, a frame must render in under 11.11 milliseconds. If 999 frames fail that, then the app should not be considered for VR. Therefore, there is no w
 
 ### C. Application Hangs (Longest Frame: \~8.4 seconds)
 
@@ -54,7 +56,6 @@ The most alarming metric is the longest frame duration, averaging \~8,393 millis
 
 * During an 8-second hang, the VR headset compositor will likely kick the user out of the application and into the system's safe loading environment to protect them from motion sickness.
 
-* *Note:* A spike this massive often occurs right at the start of an application (due to asset loading, shader compilation, or heavy initialization scripts). It is highly recommended to let the application run for a few seconds *before* starting the 1,000-frame measurement to see if this is a startup issue or an ongoing runtime issue.
 
 ### Summary
 
